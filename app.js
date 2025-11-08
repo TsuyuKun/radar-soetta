@@ -1,7 +1,6 @@
 console.log("[app] starting…");
 
-
-const META_URL = "https://radar-soetta.meteo-vei.workers.dev/meta";
+const META_URL = "https://meteo.tsuyu.web.id/meta";
 
 const overlayTLC = [-3.923728719811228, 104.398987719812]; // top-left  (lat, lon)
 const overlayBRC = [-8.41895928018772, 108.894218280188];  // bottom-right (lat, lon)
