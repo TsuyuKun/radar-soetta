@@ -1,0 +1,325 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.glass {
+  backdrop-filter: blur(8px);
+  background: rgba(23, 27, 33, 0.70);
+  color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  backdrop-filter: blur(8px);
+  background: rgba(23, 27, 33, 0.7);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.badge .meta { display: grid; align-content: center; gap: 4px; }
+.badge .title {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .2px;
+  line-height: 1.15;  
+  margin-left: 4px;
+} 
+
+.badge .time {
+  width: fit-content;
+  margin-top: 2px;
+  padding: 4px 8px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  color: #e9eef6;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 9px;
+}
+
+#opacity-chip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+  background: rgba(23, 27, 33, 0.7);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+#opacity-chip input[type="range"] {
+  width: 95px;
+  accent-color: #00b8a9;
+}
+
+#control-chip {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 8px; padding: 8px 10px;
+  z-index: 999;
+}
+#control-chip button {
+  font-size: 16px; font-weight: 700;
+  background: #fff; color: #222;
+  border: none; border-radius: 10px;
+  width: 30px; height: 30px; cursor: pointer;
+  padding: 0px 2px 2px 3gpx;
+  transition: transform .08s ease, background .12s ease;
+  stroke: #ffffff;
+  stroke-width: 2px;
+  fill: none;
+  background-color: rgba(00, 184, 169, 0.0);
+}
+#control-chip button:hover { background: #00b8a9; transform: translateY(-1px); }
+
+#product-chip {
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  background: rgba(23, 27, 33, 0.7);
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+}
+
+#product-chip select {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-weight: 200;
+  font: 1em sans-serif;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: background 0.2s ease;
+}
+#product-chip select:hover,
+#product-chip select:focus {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+#product-chip select option {
+  background: #1e293b;
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+#notice-chip {
+  position: absolute;
+  left: 16px;
+  top: 92px;
+  z-index: 999;
+  padding: 6px 10px;
+  font: 700 11.5px system-ui, sans-serif;
+  letter-spacing: .2px;
+  color: #102a43;
+  background: #ffd166;
+  border: 1px solid rgba(0,0,0,.1);
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.22);
+}
+
+.locate-chip {
+  position: absolute;
+  right: 26px;
+  top: 186px;
+  z-index: 999;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(23, 27, 33, 0.7) !important;
+  border: 1px solid rgba(255,255,255,0.12);  
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s ease, transform .1s ease;
+}
+
+.locate-chip:hover {  
+  background: #00b8a9 !important;
+  transform: translateY(-1px);
+}
+
+.locate-chip svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2px;
+  transition: fill 0.3s ease;
+}
+
+.locate-chip.locating svg {
+  fill: #00b8a9;
+}
+
+.leaflet-control-zoom {
+  position: absolute;
+  top: 100px;      
+  right: 16px;
+  margin-top: 10px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  left: auto !important;
+}
+.leaflet-control-zoom a {
+  background: rgba(23, 27, 33, 0.7) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  border-radius: 10px !important;
+  font-weight: 700;
+  font-size: 17px;  
+  width: 30px;
+  height: 30px;
+  transition: background .15s ease, transform .1s ease;
+}
+.leaflet-control-zoom a:hover {
+  background: #00b8a9 !important;
+  transform: translateY(-1px);
+}
+.leaflet-control-zoom-in {
+  margin-bottom: 6px !important;
+}
+
+@media (max-width: 640px) {
+
+  body, html { overflow: hidden;}
+
+  .badge {
+    left: 8px;
+    top: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 3px;
+  }
+  .badge .title {
+    font-size: 12.5px;
+    line-height: 1.1;
+  }
+  .badge .subtitle {
+    font-size: 10.5px;
+  }
+  .badge .time {
+    font-size: 9.5px;
+    padding: 3px 6px;
+    border-radius: 8px;
+  }
+
+  #notice-chip {
+    left: 10px;
+    top: 142px;
+  }
+
+  #opacity-chip {
+    top: 102px;
+    left: 10px;
+    padding: 5px 8px;
+    font-size: 10.5px;
+    gap: 4px;
+    border-radius: 10px;
+    width : fit-content;
+    height: 24px;
+  }
+  #opacity-chip input[type="range"] {
+    width: 70px;
+  }
+
+  #product-chip {
+    top: 65px;     
+    left: 10px;
+    width: fit-content;
+    height: fit-content;
+    padding: 5px 8px;
+    font-size: 10.5px;    
+    border-radius: 10px;
+  }
+
+  .leaflet-control-zoom {
+    top : 0px;     
+    margin-top: 7px !important;
+    right: 8px !important;
+  }
+  .leaflet-control-zoom a {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
+  }
+  .leaflet-control-zoom-in {
+    margin-bottom: 4px !important;
+  }
+
+  #control-chip {
+    bottom: 20px;
+    left: 5;
+    transform: translateX(-50%);
+    padding: 6px 8px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+  #control-chip button {
+    width: 20px;
+    height: 20px;
+    padding: 0px 1px 0px 1px;
+    border-radius: 10px;
+    stroke: #ffffff;
+    stroke-width: 2px;
+    fill: none;
+    background-color: rgba(00, 184, 169, 0.0);
+  }
+
+  #control-chip button:hover svg {
+    stroke: #00b8a9;  } 
+
+  .locate-chip {
+    right: 18px;
+    top: 80px;
+  }
+
+  #map {
+    height: 100vh;
+    width: 100vw;
+  }
+}
+
